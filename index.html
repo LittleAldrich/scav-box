@@ -39,6 +39,17 @@ button:disabled { cursor: default; opacity: .43; }
 .mast-version, .eyebrow, .kicker, .heading-status, .counter { font-family: var(--mono); letter-spacing: .075em; }
 .mast-version { color: var(--muted); font-size: 11px; }
 .mast-version span { color: var(--gold); }
+.usage-guide { margin: 0 0 16px; border: 1px solid var(--line); background: #20271f; }
+.usage-guide summary { padding: 11px 14px; cursor: pointer; color: var(--gold); font-weight: 700; }
+.usage-guide-body { padding: 0 14px 14px; color: var(--text); font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.usage-guide-body > p:first-child { margin-bottom: 10px; }
+.usage-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; }
+.usage-guide-grid h2 { margin: 0 0 4px; font-size: 14px; color: var(--gold); }
+.usage-guide-grid p { margin: 0; }
+.usage-guide-grid ol { margin: 0; padding-inline-start: 1.4em; }
+.usage-guide-grid li + li { margin-top: 3px; }
+.usage-guide-body > .muted { margin-top: 10px; }
+@media (max-width: 690px) { .usage-guide-grid { grid-template-columns: minmax(0, 1fr); } }
 .heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; padding: 27px 0 22px; }
 .eyebrow { color: var(--muted); font-weight: 700; font-size: 11px; }
 .eyebrow span { display: inline-block; width: 14px; height: 2px; margin-right: 6px; background: var(--gold); vertical-align: middle; }
@@ -367,6 +378,34 @@ body:has(#map-panel.is-expanded) { overflow: hidden; }
     <div><div class="eyebrow"><span></span> SCAV BOX <b id="round-tag">#019</b></div><h1>레이드 관제</h1></div>
     <button type="button" class="quiet" id="open-image-settings" aria-haspopup="dialog">이미지 설정</button>
   </section>
+  <details class="usage-guide" id="usage-guide">
+    <summary>개요·사용법</summary>
+    <div class="usage-guide-body">
+      <p>스캐브 박스는 2~100명의 참가자를 레이드에 배치하는 브라우저 추첨기입니다. 상자를 확보해 탈출에 성공한 참가자 1명이 당첨됩니다.</p>
+      <div class="usage-guide-grid">
+        <section aria-labelledby="usage-start-title">
+          <h2 id="usage-start-title">추첨 진행</h2>
+          <ol>
+            <li>회차와 지도를 고르고 참가자 닉네임을 한 줄에 한 명씩 입력합니다. <code>32명</code>처럼 인원수만 입력할 수도 있습니다.</li>
+            <li><strong>명단 및 규칙 확정</strong>을 누릅니다. 공개 검증을 하려면 이때 커밋 해시를 참가자에게 공유합니다.</li>
+            <li><strong>레이드 개시</strong>를 누릅니다. 지도 전체화면에서도 <strong>명단·설정</strong>부터 시작할 수 있습니다.</li>
+          </ol>
+        </section>
+        <section aria-labelledby="usage-watch-title">
+          <h2 id="usage-watch-title">관전</h2>
+          <p>지도에서 참가자 위치를 확인하고, 킬로그에서 처치에 사용한 무기를 볼 수 있습니다. 상자 소지자 창에는 현재 소지자의 체력, 무장, 행동과 탈출 관련 시간이 표시됩니다.</p>
+        </section>
+        <section aria-labelledby="usage-result-title">
+          <h2 id="usage-result-title">결과 저장과 검증</h2>
+          <p>레이드가 끝나면 당첨자와 전투 기록이 표시됩니다. 결과는 JSON, PNG 또는 공유 문구로 저장할 수 있습니다. 사전에 공개한 커밋은 결과 JSON의 시드·명단·설정으로 확인하고, 당첨자는 같은 빌드와 설정으로 레이드를 재현해 확인합니다.</p>
+        </section>
+        <section aria-labelledby="usage-share-title">
+          <h2 id="usage-share-title">링크 공유</h2>
+          <p>페이지는 브라우저마다 별도로 실행됩니다. 모두가 같은 레이드를 보려면 주최자가 실행한 화면을 공유하세요. 실행 이력과 직접 등록한 이미지는 현재 브라우저에 저장됩니다.</p>
+        </section>
+      </div>
+    </div>
+  </details>
   <div id="lobby-image-frame" class="lobby-image" hidden><img class="custom-image" data-custom-image="lobby" alt="메인 로비 이미지" hidden></div>
   <section class="mission" aria-label="현재 레이드 상태">
     <div class="heading-status"><span class="signal" aria-hidden="true"></span><span id="phase">SETUP</span><time id="clock">00:00.0</time></div>
